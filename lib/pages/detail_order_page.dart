@@ -20,14 +20,14 @@ class DetailOrderPage extends StatelessWidget {
 
   Widget _buildReceiptRow(String label, String value, {bool isTotal = false}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             label,
             style: TextStyle(
-              fontSize: isTotal ? 18 : 15,
+              fontSize: isTotal ? 16 : 14,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.w500,
               color: isTotal
                   ? MainLayout.primaryColor
@@ -37,7 +37,7 @@ class DetailOrderPage extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: isTotal ? 20 : 15,
+              fontSize: isTotal ? 16 : 14,
               fontWeight: isTotal ? FontWeight.w900 : FontWeight.bold,
               color: isTotal
                   ? MainLayout.primaryColor
@@ -58,10 +58,11 @@ class DetailOrderPage extends StatelessWidget {
         color: MainLayout.backgroundColor,
         child: ScrollConfiguration(
           behavior: const ScrollBehavior().copyWith(overscroll: false),
+          // Disable overscroll stretch
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(
-              parent: ClampingScrollPhysics(),
-            ),
+              parent: BouncingScrollPhysics(),
+            ), // Smooth tapi gak mantul
             child: Padding(
               padding: const EdgeInsets.all(24.0),
               child: Column(
@@ -79,29 +80,24 @@ class DetailOrderPage extends StatelessWidget {
                       size: 80,
                     ),
                   ),
-
                   const SizedBox(height: 24),
-
                   const Text(
-                    "Order Successful!",
+                    'Order Successful!',
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                       color: MainLayout.textTitleColor,
                     ),
                   ),
-
                   const SizedBox(height: 8),
-
                   const Text(
-                    "Here are your order details",
+                    'Here are your order details',
                     style: TextStyle(
                       fontSize: 14,
                       color: MainLayout.textSubtitleColor,
                     ),
                   ),
-
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 48),
 
                   Container(
                     padding: const EdgeInsets.all(24),
@@ -110,26 +106,26 @@ class DetailOrderPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withOpacity(0.08),
                           blurRadius: 20,
-                          offset: const Offset(0, 10),
+                          offset: const Offset(0, 8),
                         ),
                       ],
                     ),
-
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "RECEIPT",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 2,
-                            color: MainLayout.labelColor,
+                        const Center(
+                          child: Text(
+                            'RECEIPT',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 2.0,
+                              color: MainLayout.labelColor,
+                            ),
                           ),
                         ),
-
                         const SizedBox(height: 16),
                         const Divider(
                           thickness: 1,
@@ -138,17 +134,16 @@ class DetailOrderPage extends StatelessWidget {
                         const SizedBox(height: 16),
 
                         const Text(
-                          "Food",
+                          'Food Details',
                           style: TextStyle(
-                            fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: MainLayout.textTitleColor,
+                            fontSize: 14,
+                            color: MainLayout.accentOrange,
                           ),
                         ),
-
                         const SizedBox(height: 8),
-
-                        _buildReceiptRow("Rice Bowl", "$makanan"),
+                        _buildReceiptRow('Item Name', makanan),
+                        _buildReceiptRow('Quantity', 'x$jumlahMakanan'),
 
                         const SizedBox(height: 16),
                         const Divider(
@@ -158,32 +153,30 @@ class DetailOrderPage extends StatelessWidget {
                         const SizedBox(height: 16),
 
                         const Text(
-                          "Drink",
+                          'Drink Details',
                           style: TextStyle(
-                            fontSize: 16,
                             fontWeight: FontWeight.bold,
+                            fontSize: 14,
                             color: Colors.blue,
                           ),
                         ),
-
                         const SizedBox(height: 8),
-
-                        _buildReceiptRow("Ice Tea", "$minuman"),
+                        _buildReceiptRow('Item Name', minuman),
+                        _buildReceiptRow('Quantity', 'x$jumlahMinuman'),
 
                         const SizedBox(height: 16),
-                        const Divider(thickness: 1, color: Colors.black12),
+                        const Divider(thickness: 1.5, color: Colors.black12),
                         const SizedBox(height: 16),
 
                         _buildReceiptRow(
-                          "Total Price",
-                          "Rp $totalHarga",
+                          'Total Price',
+                          'Rp $totalHarga',
                           isTotal: true,
                         ),
                       ],
                     ),
                   ),
-
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 48),
 
                   SizedBox(
                     width: double.infinity,
@@ -194,11 +187,11 @@ class DetailOrderPage extends StatelessWidget {
                           MaterialPageRoute(
                             builder: (context) => HomePage(
                               recentOrder: {
-                                "makanan": makanan,
-                                "minuman": minuman,
-                                "jumlahMakanan": jumlahMakanan,
-                                "jumlahMinuman": jumlahMinuman,
-                                "totalHarga": totalHarga,
+                                'makanan': makanan,
+                                'minuman': minuman,
+                                'jumlahMakanan': jumlahMakanan,
+                                'jumlahMinuman': jumlahMinuman,
+                                'totalHarga': totalHarga,
                               },
                             ),
                           ),
@@ -216,7 +209,7 @@ class DetailOrderPage extends StatelessWidget {
                         shadowColor: MainLayout.primaryColor.withOpacity(0.5),
                       ),
                       child: const Text(
-                        "Back to Home",
+                        'Back to Home',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
