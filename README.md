@@ -1,6 +1,10 @@
 # navigasi
 
-A new Flutter project.
+![alt text](ss/login.png)
+![alt text](ss/register.png)
+![alt text](ss/home.png)
+![alt text](ss/order.png)
+![alt text](ss/detail.png)
 
 ## Getting Started
 
