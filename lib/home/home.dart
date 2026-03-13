@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:navigasi/main_layout.dart';
+import 'package:navigasi/pages/order_page.dart';
 
 class HomePage extends StatefulWidget {
   final Map<String, dynamic>? recentOrder;
@@ -33,7 +34,11 @@ class _HomePageState extends State<HomePage> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        '/login',
+                        (route) => false,
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.redAccent,
@@ -91,8 +96,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   CircleAvatar(
                     radius: 24,
-                    backgroundColor: MainLayout.primaryColor
-                        .withOpacity(0.1),
+                    backgroundColor: MainLayout.primaryColor.withOpacity(0.1),
                     child: Icon(
                       Icons.person,
                       color: MainLayout.primaryColor,
@@ -127,8 +131,10 @@ class _HomePageState extends State<HomePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal:
-                          12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: MainLayout.accentYellow,
                         borderRadius: BorderRadius.circular(8),
@@ -185,8 +191,7 @@ class _HomePageState extends State<HomePage> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const
-                        OrderPage()),
+                    MaterialPageRoute(builder: (context) => const OrderPage()),
                   );
                 },
                 borderRadius: BorderRadius.circular(16),
@@ -195,8 +200,7 @@ class _HomePageState extends State<HomePage> {
                   decoration: BoxDecoration(
                     color: MainLayout.inputFillColor,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: MainLayout
-                        .inputBorderColor),
+                    border: Border.all(color: MainLayout.inputBorderColor),
                   ),
                   child: Row(
                     children: [
@@ -261,14 +265,13 @@ class _HomePageState extends State<HomePage> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: MainLayout
-                        .inputBorderColor),
+                    border: Border.all(color: MainLayout.inputBorderColor),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.03),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
-                      )
+                      ),
                     ],
                   ),
                   child: Column(
@@ -276,61 +279,67 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.check_circle_rounded, color:
-                              Colors.green),
+                          Icon(Icons.check_circle_rounded, color: Colors.green),
                           SizedBox(width: 8),
                           Text(
                             'Order Successful',
-                            style: TextStyle(fontWeight: FontWeight
-                                .bold, fontSize: 16, color: Colors
-                                .green),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              color: Colors.green,
+                            ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 12),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment
-                            .spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Food: ${widget
-                              .recentOrder!['makanan']}', style:
-                              TextStyle(color: MainLayout
-                              .textSubtitleColor)),
-                          Text('${widget
-                              .recentOrder!['jumlahMakanan']}', style:
-                              const TextStyle(fontWeight: FontWeight
-                              .bold)),
+                          Text(
+                            'Food: ${widget.recentOrder!['makanan']}',
+                            style: TextStyle(
+                              color: MainLayout.textSubtitleColor,
+                            ),
+                          ),
+                          Text(
+                            '${widget.recentOrder!['jumlahMakanan']}',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment
-                            .spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Drink: ${widget
-                              .recentOrder!['minuman']}', style:
-                              TextStyle(color: MainLayout
-                              .textSubtitleColor)),
-                          Text('${widget
-                              .recentOrder!['jumlahMinuman']}', style:
-                              const TextStyle(fontWeight: FontWeight
-                              .bold)),
+                          Text(
+                            'Drink: ${widget.recentOrder!['minuman']}',
+                            style: TextStyle(
+                              color: MainLayout.textSubtitleColor,
+                            ),
+                          ),
+                          Text(
+                            '${widget.recentOrder!['jumlahMinuman']}',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 12),
                       const Divider(),
                       const SizedBox(height: 8),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment
-                            .spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total Paid', style: TextStyle
-                              (fontWeight: FontWeight.bold)),
+                          const Text(
+                            'Total Paid',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
                           Text(
                             'Rp ${widget.recentOrder!["totalHarga"]}',
-                            style: const TextStyle(fontWeight:
-                                FontWeight.bold, color: MainLayout
-                                .primaryColor, fontSize: 16),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: MainLayout.primaryColor,
+                              fontSize: 16,
+                            ),
                           ),
                         ],
                       ),

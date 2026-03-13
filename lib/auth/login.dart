@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:navigasi/auth/register.dart';
+import 'package:navigasi/home/home.dart';
 import 'package:navigasi/main_layout.dart';
 
 class LoginPage extends StatefulWidget {
